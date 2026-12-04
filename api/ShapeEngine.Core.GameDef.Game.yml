@@ -14,7 +14,6 @@ items:
   - ShapeEngine.Core.GameDef.Game.AudioDevice
   - ShapeEngine.Core.GameDef.Game.BackgroundColorRgba
   - ShapeEngine.Core.GameDef.Game.BeginRun
-  - ShapeEngine.Core.GameDef.Game.CURRENT_DIRECTORY
   - ShapeEngine.Core.GameDef.Game.CallDeferred(System.Action,System.Int32)
   - ShapeEngine.Core.GameDef.Game.Camera
   - ShapeEngine.Core.GameDef.Game.ChangeGameTexture(ShapeEngine.Screen.ScreenTexture)
@@ -25,6 +24,7 @@ items:
   - ShapeEngine.Core.GameDef.Game.ClearScreenTextures
   - ShapeEngine.Core.GameDef.Game.CreateBackup(System.Int32)
   - ShapeEngine.Core.GameDef.Game.CreateBackup(System.Int32,System.Int32,System.Int32)
+  - ShapeEngine.Core.GameDef.Game.CURRENT_DIRECTORY
   - ShapeEngine.Core.GameDef.Game.CurScene
   - ShapeEngine.Core.GameDef.Game.DebugMode
   - ShapeEngine.Core.GameDef.Game.DrawCursorGame(ShapeEngine.Core.Structs.ScreenInfo)
@@ -43,8 +43,8 @@ items:
   - ShapeEngine.Core.GameDef.Game.Flash(System.Single,ShapeEngine.Color.ColorRgba,ShapeEngine.Color.ColorRgba)
   - ShapeEngine.Core.GameDef.Game.FrameDelta
   - ShapeEngine.Core.GameDef.Game.FrameDeltaNanoSeconds
-  - ShapeEngine.Core.GameDef.Game.FrameTime
   - ShapeEngine.Core.GameDef.Game.FramesPerSecond
+  - ShapeEngine.Core.GameDef.Game.FrameTime
   - ShapeEngine.Core.GameDef.Game.GameScreenInfo
   - ShapeEngine.Core.GameDef.Game.GameTexture
   - ShapeEngine.Core.GameDef.Game.GameUiScreenInfo
@@ -82,15 +82,13 @@ items:
   - ShapeEngine.Core.GameDef.Game.MaxDynamicSubsteps
   - ShapeEngine.Core.GameDef.Game.MaxDynamicTimestep
   - ShapeEngine.Core.GameDef.Game.MinDynamicSubsteppingFramerate
-  - ShapeEngine.Core.GameDef.Game.OSXIsRunningInAppBundle
-  - ShapeEngine.Core.GameDef.Game.OS_PLATFORM
   - ShapeEngine.Core.GameDef.Game.OnButtonPressed(ShapeEngine.Input.InputEvent)
   - ShapeEngine.Core.GameDef.Game.OnButtonReleased(ShapeEngine.Input.InputEvent)
-  - ShapeEngine.Core.GameDef.Game.OnGameTextureResized(System.Int32,System.Int32)
   - ShapeEngine.Core.GameDef.Game.OnGamepadClaimed(ShapeEngine.Input.GamepadDevice)
   - ShapeEngine.Core.GameDef.Game.OnGamepadConnected(ShapeEngine.Input.GamepadDevice)
   - ShapeEngine.Core.GameDef.Game.OnGamepadDisconnected(ShapeEngine.Input.GamepadDevice)
   - ShapeEngine.Core.GameDef.Game.OnGamepadFreed(ShapeEngine.Input.GamepadDevice)
+  - ShapeEngine.Core.GameDef.Game.OnGameTextureResized(System.Int32,System.Int32)
   - ShapeEngine.Core.GameDef.Game.OnIdleChanged
   - ShapeEngine.Core.GameDef.Game.OnInputDeviceChanged(ShapeEngine.Input.InputDeviceType,ShapeEngine.Input.InputDeviceType)
   - ShapeEngine.Core.GameDef.Game.OnMonitorChanged(ShapeEngine.Screen.MonitorInfo)
@@ -107,6 +105,8 @@ items:
   - ShapeEngine.Core.GameDef.Game.OnWindowPositionChanged(System.Numerics.Vector2,System.Numerics.Vector2)
   - ShapeEngine.Core.GameDef.Game.OnWindowSizeChanged(ShapeEngine.Core.Structs.DimensionConversionFactors)
   - ShapeEngine.Core.GameDef.Game.OnWindowTopmostChanged(System.Boolean)
+  - ShapeEngine.Core.GameDef.Game.OS_PLATFORM
+  - ShapeEngine.Core.GameDef.Game.OSXIsRunningInAppBundle
   - ShapeEngine.Core.GameDef.Game.Paused
   - ShapeEngine.Core.GameDef.Game.Quit
   - ShapeEngine.Core.GameDef.Game.ReleaseMode
@@ -119,12 +119,12 @@ items:
   - ShapeEngine.Core.GameDef.Game.SaveBackupInformation(System.Int32,System.Int32,System.Int32)
   - ShapeEngine.Core.GameDef.Game.SaveDirectory
   - ShapeEngine.Core.GameDef.Game.SaveDirectoryPath
-  - ShapeEngine.Core.GameDef.Game.SaveSavegameSlotInformation(System.Int32,System.Int32,System.Int32)
-  - ShapeEngine.Core.GameDef.Game.SaveToSlot(System.String,System.String,System.Int32)
   - ShapeEngine.Core.GameDef.Game.SavegameBackupDirectory
   - ShapeEngine.Core.GameDef.Game.SavegameBackupDirectoryPath
   - ShapeEngine.Core.GameDef.Game.SavegameDirectory
   - ShapeEngine.Core.GameDef.Game.SavegameDirectoryPath
+  - ShapeEngine.Core.GameDef.Game.SaveSavegameSlotInformation(System.Int32,System.Int32,System.Int32)
+  - ShapeEngine.Core.GameDef.Game.SaveToSlot(System.String,System.String,System.Int32)
   - ShapeEngine.Core.GameDef.Game.ScreenEffectIntensity
   - ShapeEngine.Core.GameDef.Game.ScreenShaders
   - ShapeEngine.Core.GameDef.Game.Time
@@ -1914,7 +1914,8 @@ items:
       type: System.Int32
       description: >-
         The number of frames to wait before executing the action.
-            The default is 0 (next frame).
+
+        The default is 0 (next frame).
     content.vb: Public Sub CallDeferred(action As Action, afterFrames As Integer = 0)
   overload: ShapeEngine.Core.GameDef.Game.CallDeferred*
   nameWithType.vb: Game.CallDeferred(Action, Integer)
@@ -2051,7 +2052,8 @@ items:
       type: ShapeEngine.Screen.ScreenTexture
       description: >-
         Returns the old game texture or null if the newScreenTexture is the same as the game texture.
-            The old ScreenTexture should be unloaded and disposed of if no longer needed!
+
+        The old ScreenTexture should be unloaded and disposed of if no longer needed!
     content.vb: Public Function ChangeGameTexture(newScreenTexture As ScreenTexture) As ScreenTexture
   overload: ShapeEngine.Core.GameDef.Game.ChangeGameTexture*
 - uid: ShapeEngine.Core.GameDef.Game.Run(System.String[])
@@ -3017,7 +3019,8 @@ items:
       type: System.String
       description: >-
         The full path to the slot directory, or an empty string if invalid
-            ("<xref href="ShapeEngine.Core.GameDef.Game.SavegameDirectoryPath" data-throw-if-not-resolved="false"></xref>/Slot-XX/").
+
+        ("<xref href="ShapeEngine.Core.GameDef.Game.SavegameDirectoryPath" data-throw-if-not-resolved="false"></xref>/Slot-XX/").
     content.vb: Public Function GetSlotPath(slotNumber As Integer) As String
   overload: ShapeEngine.Core.GameDef.Game.GetSlotPath*
   nameWithType.vb: Game.GetSlotPath(Integer)
@@ -3073,7 +3076,8 @@ items:
       type: System.String
       description: >-
         The full path to the file in the slot directory, or an empty string if invalid
-            ("<xref href="ShapeEngine.Core.GameDef.Game.SavegameDirectoryPath" data-throw-if-not-resolved="false"></xref>/Slot-XX/<code class="paramref">relativeFilePath</code>").
+
+        ("<xref href="ShapeEngine.Core.GameDef.Game.SavegameDirectoryPath" data-throw-if-not-resolved="false"></xref>/Slot-XX/<code class="paramref">relativeFilePath</code>").
     content.vb: Public Function GetSlotPath(relativeFilePath As String, slotNumber As Integer) As String
   overload: ShapeEngine.Core.GameDef.Game.GetSlotPath*
   nameWithType.vb: Game.GetSlotPath(String, Integer)
@@ -3366,7 +3370,8 @@ items:
       type: System.Int32
       description: >-
         The maximum number of backups allowed.
-            If less than or equal to 0, unlimited backups are allowed.
+
+        If less than or equal to 0, unlimited backups are allowed.
     return:
       type: System.Boolean
       description: True if the backup was applied successfully; otherwise, false.
@@ -3469,7 +3474,8 @@ items:
       type: System.String
       description: >-
         The full path to the backup directory, or an empty string if invalid
-            ("<xref href="ShapeEngine.Core.GameDef.Game.SavegameBackupDirectoryPath" data-throw-if-not-resolved="false"></xref>/Backup-XX").
+
+        ("<xref href="ShapeEngine.Core.GameDef.Game.SavegameBackupDirectoryPath" data-throw-if-not-resolved="false"></xref>/Backup-XX").
     content.vb: Public Function GetBackupPath(backupNumber As Integer) As String
   overload: ShapeEngine.Core.GameDef.Game.GetBackupPath*
   nameWithType.vb: Game.GetBackupPath(Integer)

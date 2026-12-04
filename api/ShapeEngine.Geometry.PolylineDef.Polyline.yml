@@ -89,6 +89,8 @@ items:
   - ShapeEngine.Geometry.PolylineDef.Polyline.IntersectShape(ShapeEngine.Geometry.SegmentsDef.Segments,ShapeEngine.Geometry.CollisionSystem.IntersectionPoints@,System.Boolean)
   - ShapeEngine.Geometry.PolylineDef.Polyline.IntersectShape(ShapeEngine.Geometry.TriangleDef.Triangle)
   - ShapeEngine.Geometry.PolylineDef.Polyline.IntersectShape(ShapeEngine.Geometry.TriangleDef.Triangle,ShapeEngine.Geometry.CollisionSystem.IntersectionPoints@,System.Boolean)
+  - ShapeEngine.Geometry.PolylineDef.Polyline.op_Equality(ShapeEngine.Geometry.PolylineDef.Polyline,ShapeEngine.Geometry.PolylineDef.Polyline)
+  - ShapeEngine.Geometry.PolylineDef.Polyline.op_Inequality(ShapeEngine.Geometry.PolylineDef.Polyline,ShapeEngine.Geometry.PolylineDef.Polyline)
   - ShapeEngine.Geometry.PolylineDef.Polyline.Overlap(ShapeEngine.Geometry.CollisionSystem.Collider)
   - ShapeEngine.Geometry.PolylineDef.Polyline.Overlap(ShapeEngine.Geometry.CollisionSystem.CollisionObject)
   - ShapeEngine.Geometry.PolylineDef.Polyline.OverlapCircle(System.Numerics.Vector2,System.Single)
@@ -137,8 +139,6 @@ items:
   - ShapeEngine.Geometry.PolylineDef.Polyline.TriangulateOutlinePercentage(ShapeEngine.ShapeClipper.TriMesh,System.Single,System.Single,System.Single,System.Boolean,ShapeEngine.Geometry.LineCapType,System.Boolean)
   - ShapeEngine.Geometry.PolylineDef.Polyline.TriangulateOutlinePerimeter(ShapeEngine.Geometry.TriangulationDef.Triangulation,System.Single,System.Single,System.Single,System.Boolean,ShapeEngine.Geometry.LineCapType,System.Boolean)
   - ShapeEngine.Geometry.PolylineDef.Polyline.TriangulateOutlinePerimeter(ShapeEngine.ShapeClipper.TriMesh,System.Single,System.Single,System.Single,System.Boolean,ShapeEngine.Geometry.LineCapType,System.Boolean)
-  - ShapeEngine.Geometry.PolylineDef.Polyline.op_Equality(ShapeEngine.Geometry.PolylineDef.Polyline,ShapeEngine.Geometry.PolylineDef.Polyline)
-  - ShapeEngine.Geometry.PolylineDef.Polyline.op_Inequality(ShapeEngine.Geometry.PolylineDef.Polyline,ShapeEngine.Geometry.PolylineDef.Polyline)
   langs:
   - csharp
   - vb
@@ -458,7 +458,8 @@ items:
       type: System.Collections.Generic.IEnumerable{System.Numerics.Vector2}
       description: >-
         The points to initialize the polyline with.
-            Should be in CCW order for correct geometric operations.
+
+        Should be in CCW order for correct geometric operations.
     content.vb: Public Sub New(points As IEnumerable(Of Vector2))
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.#ctor*
   nameWithType.vb: Polyline.New(IEnumerable(Of Vector2))
@@ -1303,7 +1304,8 @@ items:
       type: System.Numerics.Vector2
       description: >-
         The closest point on the polyline to <code class="paramref">p</code>.
-            Returns <code>Vector2.Zero</code> if the polyline has fewer than two points.
+
+        Returns <code>Vector2.Zero</code> if the polyline has fewer than two points.
     content.vb: Public Shared Function GetClosestPointPolylinePoint(points As List(Of Vector2), p As Vector2, disSquared As Single) As Vector2
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPointPolylinePoint*
   nameWithType.vb: Polyline.GetClosestPointPolylinePoint(List(Of Vector2), Vector2, Single)
@@ -1352,7 +1354,8 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.IntersectionPoint
       description: >-
         A <xref href="ShapeEngine.Geometry.CollisionSystem.IntersectionPoint" data-throw-if-not-resolved="false"></xref> representing the closest point on the polyline.
-            Returns a default value if the polyline has fewer than two points.
+
+        Returns a default value if the polyline has fewer than two points.
     content.vb: Public Function GetClosestPoint(p As Vector2, disSquared As Single) As IntersectionPoint
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPoint*
   nameWithType.vb: Polyline.GetClosestPoint(Vector2, Single)
@@ -1407,7 +1410,8 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.IntersectionPoint
       description: >-
         A <xref href="ShapeEngine.Geometry.CollisionSystem.IntersectionPoint" data-throw-if-not-resolved="false"></xref> representing the closest point on the polyline.
-            Returns a default value if the polyline has fewer than two points.
+
+        Returns a default value if the polyline has fewer than two points.
     content.vb: Public Function GetClosestPoint(p As Vector2, disSquared As Single, index As Integer) As IntersectionPoint
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPoint*
   nameWithType.vb: Polyline.GetClosestPoint(Vector2, Single, Integer)
@@ -1454,7 +1458,8 @@ items:
       type: System.Numerics.Vector2
       description: >-
         The closest vertex as a <xref href="System.Numerics.Vector2" data-throw-if-not-resolved="false"></xref>.
-            Returns <code>Vector2.Zero</code> if the polyline has fewer than two points.
+
+        Returns <code>Vector2.Zero</code> if the polyline has fewer than two points.
     content.vb: Public Function GetClosestVertex(p As Vector2, disSquared As Single, index As Integer) As Vector2
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestVertex*
   nameWithType.vb: Polyline.GetClosestVertex(Vector2, Single, Integer)
@@ -1501,7 +1506,8 @@ items:
       type: System.Numerics.Vector2
       description: >-
         The furthest vertex as a <xref href="System.Numerics.Vector2" data-throw-if-not-resolved="false"></xref>.
-            Returns <code>Vector2.Zero</code> if the polyline has fewer than two points.
+
+        Returns <code>Vector2.Zero</code> if the polyline has fewer than two points.
     content.vb: Public Function GetFurthestVertex(p As Vector2, disSquared As Single, index As Integer) As Vector2
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.GetFurthestVertex*
   nameWithType.vb: Polyline.GetFurthestVertex(Vector2, Single, Integer)
@@ -1547,7 +1553,8 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.ClosestPointResult
       description: >-
         A <xref href="ShapeEngine.Geometry.CollisionSystem.ClosestPointResult" data-throw-if-not-resolved="false"></xref> containing the closest points and related data.
-            Returns a default value if the polyline has fewer than two points.
+
+        Returns a default value if the polyline has fewer than two points.
     content.vb: Public Function GetClosestPoint(other As Line) As ClosestPointResult
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPoint*
 - uid: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPoint(ShapeEngine.Geometry.RayDef.Ray)
@@ -1590,7 +1597,8 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.ClosestPointResult
       description: >-
         A <xref href="ShapeEngine.Geometry.CollisionSystem.ClosestPointResult" data-throw-if-not-resolved="false"></xref> containing the closest points and related data.
-            Returns a default value if the polyline has fewer than two points.
+
+        Returns a default value if the polyline has fewer than two points.
     content.vb: Public Function GetClosestPoint(other As Ray) As ClosestPointResult
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPoint*
 - uid: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPoint(ShapeEngine.Geometry.SegmentDef.Segment)
@@ -1633,7 +1641,8 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.ClosestPointResult
       description: >-
         A <xref href="ShapeEngine.Geometry.CollisionSystem.ClosestPointResult" data-throw-if-not-resolved="false"></xref> containing the closest points and related data.
-            Returns a default value if the polyline has fewer than two points.
+
+        Returns a default value if the polyline has fewer than two points.
     content.vb: Public Function GetClosestPoint(other As Segment) As ClosestPointResult
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPoint*
 - uid: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPoint(ShapeEngine.Geometry.CircleDef.Circle)
@@ -1676,7 +1685,8 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.ClosestPointResult
       description: >-
         A <xref href="ShapeEngine.Geometry.CollisionSystem.ClosestPointResult" data-throw-if-not-resolved="false"></xref> containing the closest points and related data.
-            Returns a default value if the polyline has fewer than two points.
+
+        Returns a default value if the polyline has fewer than two points.
     content.vb: Public Function GetClosestPoint(other As Circle) As ClosestPointResult
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPoint*
 - uid: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPoint(ShapeEngine.Geometry.TriangleDef.Triangle)
@@ -1719,7 +1729,8 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.ClosestPointResult
       description: >-
         A <xref href="ShapeEngine.Geometry.CollisionSystem.ClosestPointResult" data-throw-if-not-resolved="false"></xref> containing the closest points and related data.
-            Returns a default value if the polyline has fewer than two points.
+
+        Returns a default value if the polyline has fewer than two points.
     content.vb: Public Function GetClosestPoint(other As Triangle) As ClosestPointResult
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPoint*
 - uid: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPoint(ShapeEngine.Geometry.QuadDef.Quad)
@@ -1762,7 +1773,8 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.ClosestPointResult
       description: >-
         A <xref href="ShapeEngine.Geometry.CollisionSystem.ClosestPointResult" data-throw-if-not-resolved="false"></xref> containing the closest points and related data.
-            Returns a default value if the polyline has fewer than two points.
+
+        Returns a default value if the polyline has fewer than two points.
     content.vb: Public Function GetClosestPoint(other As Quad) As ClosestPointResult
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPoint*
 - uid: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPoint(ShapeEngine.Geometry.RectDef.Rect)
@@ -1805,7 +1817,8 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.ClosestPointResult
       description: >-
         A <xref href="ShapeEngine.Geometry.CollisionSystem.ClosestPointResult" data-throw-if-not-resolved="false"></xref> containing the closest points and related data.
-            Returns a default value if the polyline has fewer than two points.
+
+        Returns a default value if the polyline has fewer than two points.
     content.vb: Public Function GetClosestPoint(other As Rect) As ClosestPointResult
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPoint*
 - uid: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPoint(ShapeEngine.Geometry.PolygonDef.Polygon)
@@ -1848,7 +1861,8 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.ClosestPointResult
       description: >-
         A <xref href="ShapeEngine.Geometry.CollisionSystem.ClosestPointResult" data-throw-if-not-resolved="false"></xref> containing the closest points and related data.
-            Returns a default value if the polyline has fewer than two points.
+
+        Returns a default value if the polyline has fewer than two points.
     content.vb: Public Function GetClosestPoint(other As Polygon) As ClosestPointResult
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPoint*
 - uid: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPoint(ShapeEngine.Geometry.PolylineDef.Polyline)
@@ -1891,7 +1905,8 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.ClosestPointResult
       description: >-
         A <xref href="ShapeEngine.Geometry.CollisionSystem.ClosestPointResult" data-throw-if-not-resolved="false"></xref> containing the closest points and related data.
-            Returns a default value if either polyline has fewer than two points.
+
+        Returns a default value if either polyline has fewer than two points.
     content.vb: Public Function GetClosestPoint(other As Polyline) As ClosestPointResult
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPoint*
 - uid: ShapeEngine.Geometry.PolylineDef.Polyline.GetClosestPoint(ShapeEngine.Geometry.SegmentsDef.Segments)
@@ -2854,7 +2869,8 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.IntersectionPoints
       description: >-
         A <xref href="ShapeEngine.Geometry.CollisionSystem.IntersectionPoints" data-throw-if-not-resolved="false"></xref> object containing intersection points,
-            or <code>null</code> if there are no intersections.
+
+        or <code>null</code> if there are no intersections.
     content.vb: Public Function IntersectShape(s As Segment) As IntersectionPoints
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.IntersectShape*
 - uid: ShapeEngine.Geometry.PolylineDef.Polyline.IntersectShape(ShapeEngine.Geometry.CircleDef.Circle)
@@ -2892,7 +2908,8 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.IntersectionPoints
       description: >-
         A <xref href="ShapeEngine.Geometry.CollisionSystem.IntersectionPoints" data-throw-if-not-resolved="false"></xref> object containing intersection points,
-            or <code>null</code> if there are no intersections.
+
+        or <code>null</code> if there are no intersections.
     content.vb: Public Function IntersectShape(c As Circle) As IntersectionPoints
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.IntersectShape*
 - uid: ShapeEngine.Geometry.PolylineDef.Polyline.IntersectShape(ShapeEngine.Geometry.TriangleDef.Triangle)
@@ -2930,7 +2947,8 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.IntersectionPoints
       description: >-
         A <xref href="ShapeEngine.Geometry.CollisionSystem.IntersectionPoints" data-throw-if-not-resolved="false"></xref> object containing intersection points,
-            or <code>null</code> if there are no intersections.
+
+        or <code>null</code> if there are no intersections.
     content.vb: Public Function IntersectShape(t As Triangle) As IntersectionPoints
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.IntersectShape*
 - uid: ShapeEngine.Geometry.PolylineDef.Polyline.IntersectShape(ShapeEngine.Geometry.RectDef.Rect)
@@ -2968,7 +2986,8 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.IntersectionPoints
       description: >-
         A <xref href="ShapeEngine.Geometry.CollisionSystem.IntersectionPoints" data-throw-if-not-resolved="false"></xref> object containing intersection points,
-            or <code>null</code> if there are no intersections.
+
+        or <code>null</code> if there are no intersections.
     content.vb: Public Function IntersectShape(r As Rect) As IntersectionPoints
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.IntersectShape*
 - uid: ShapeEngine.Geometry.PolylineDef.Polyline.IntersectShape(ShapeEngine.Geometry.QuadDef.Quad)
@@ -3006,7 +3025,8 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.IntersectionPoints
       description: >-
         A <xref href="ShapeEngine.Geometry.CollisionSystem.IntersectionPoints" data-throw-if-not-resolved="false"></xref> object containing intersection points,
-            or <code>null</code> if there are no intersections.
+
+        or <code>null</code> if there are no intersections.
     content.vb: Public Function IntersectShape(q As Quad) As IntersectionPoints
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.IntersectShape*
 - uid: ShapeEngine.Geometry.PolylineDef.Polyline.IntersectShape(ShapeEngine.Geometry.PolygonDef.Polygon)
@@ -3044,7 +3064,8 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.IntersectionPoints
       description: >-
         A <xref href="ShapeEngine.Geometry.CollisionSystem.IntersectionPoints" data-throw-if-not-resolved="false"></xref> object containing intersection points,
-            or <code>null</code> if there are no intersections.
+
+        or <code>null</code> if there are no intersections.
     content.vb: Public Function IntersectShape(p As Polygon) As IntersectionPoints
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.IntersectShape*
 - uid: ShapeEngine.Geometry.PolylineDef.Polyline.IntersectShape(ShapeEngine.Geometry.PolylineDef.Polyline)
@@ -3082,7 +3103,8 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.IntersectionPoints
       description: >-
         A <xref href="ShapeEngine.Geometry.CollisionSystem.IntersectionPoints" data-throw-if-not-resolved="false"></xref> object containing intersection points,
-            or <code>null</code> if there are no intersections.
+
+        or <code>null</code> if there are no intersections.
     content.vb: Public Function IntersectShape(pl As Polyline) As IntersectionPoints
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.IntersectShape*
 - uid: ShapeEngine.Geometry.PolylineDef.Polyline.IntersectShape(ShapeEngine.Geometry.SegmentsDef.Segments)
@@ -3120,7 +3142,8 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.IntersectionPoints
       description: >-
         A <xref href="ShapeEngine.Geometry.CollisionSystem.IntersectionPoints" data-throw-if-not-resolved="false"></xref> object containing intersection points,
-            or <code>null</code> if there are no intersections.
+
+        or <code>null</code> if there are no intersections.
     content.vb: Public Function IntersectShape(segments As Segments) As IntersectionPoints
   overload: ShapeEngine.Geometry.PolylineDef.Polyline.IntersectShape*
 - uid: ShapeEngine.Geometry.PolylineDef.Polyline.IntersectShape(ShapeEngine.Geometry.IShape)
@@ -3199,12 +3222,14 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.IntersectionPoints
       description: >-
         A reference to a <xref href="ShapeEngine.Geometry.CollisionSystem.IntersectionPoints" data-throw-if-not-resolved="false"></xref> collection
-            where intersection points will be stored.
+
+        where intersection points will be stored.
     - id: returnAfterFirstValid
       type: System.Boolean
       description: >-
         If true, the method returns after finding the first valid intersection;
-            otherwise, it finds all intersections.
+
+        otherwise, it finds all intersections.
     return:
       type: System.Int32
       description: The number of intersection points found.
@@ -3305,7 +3330,8 @@ items:
       type: System.Boolean
       description: >-
         If true, the method returns after finding the first valid intersection;
-            otherwise, it finds all intersections.
+
+        otherwise, it finds all intersections.
     return:
       type: System.Int32
       description: The number of intersection points found.
@@ -3358,7 +3384,8 @@ items:
       type: System.Boolean
       description: >-
         If true, the method returns after finding the first valid intersection;
-            otherwise, it finds all intersections.
+
+        otherwise, it finds all intersections.
     return:
       type: System.Int32
       description: The number of intersection points found.
@@ -3411,7 +3438,8 @@ items:
       type: System.Boolean
       description: >-
         If true, the method returns after finding the first valid intersection;
-            otherwise, it finds all intersections.
+
+        otherwise, it finds all intersections.
     return:
       type: System.Int32
       description: The number of intersection points found.
@@ -3464,7 +3492,8 @@ items:
       type: System.Boolean
       description: >-
         If true, the method returns after finding the first valid intersection;
-            otherwise, it finds all intersections.
+
+        otherwise, it finds all intersections.
     return:
       type: System.Int32
       description: The number of intersection points found.
@@ -3517,7 +3546,8 @@ items:
       type: System.Boolean
       description: >-
         If true, the method returns after finding the first valid intersection;
-            otherwise, it finds all intersections.
+
+        otherwise, it finds all intersections.
     return:
       type: System.Int32
       description: The number of intersection points found.
@@ -3564,12 +3594,14 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.IntersectionPoints
       description: >-
         A reference to a <xref href="ShapeEngine.Geometry.CollisionSystem.IntersectionPoints" data-throw-if-not-resolved="false"></xref> collection
-            where intersection points will be stored.
+
+        where intersection points will be stored.
     - id: returnAfterFirstValid
       type: System.Boolean
       description: >-
         If true, the method returns after finding the first valid intersection;
-            otherwise, it finds all intersections.
+
+        otherwise, it finds all intersections.
     return:
       type: System.Int32
       description: The number of intersection points found.
@@ -3619,12 +3651,14 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.IntersectionPoints
       description: >-
         A reference to a <xref href="ShapeEngine.Geometry.CollisionSystem.IntersectionPoints" data-throw-if-not-resolved="false"></xref> collection
-            where intersection points will be stored.
+
+        where intersection points will be stored.
     - id: returnAfterFirstValid
       type: System.Boolean
       description: >-
         If true, the method returns after finding the first valid intersection;
-            otherwise, it finds all intersections.
+
+        otherwise, it finds all intersections.
     return:
       type: System.Int32
       description: The number of intersection points found.
@@ -3674,12 +3708,14 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.IntersectionPoints
       description: >-
         A reference to a <xref href="ShapeEngine.Geometry.CollisionSystem.IntersectionPoints" data-throw-if-not-resolved="false"></xref> collection
-            where intersection points will be stored.
+
+        where intersection points will be stored.
     - id: returnAfterFirstValid
       type: System.Boolean
       description: >-
         If true, the method returns after finding the first valid intersection;
-            otherwise, it finds all intersections.
+
+        otherwise, it finds all intersections.
     return:
       type: System.Int32
       description: The number of intersection points found.
@@ -3729,12 +3765,14 @@ items:
       type: ShapeEngine.Geometry.CollisionSystem.IntersectionPoints
       description: >-
         A reference to a <xref href="ShapeEngine.Geometry.CollisionSystem.IntersectionPoints" data-throw-if-not-resolved="false"></xref> collection
-            where intersection points will be stored.
+
+        where intersection points will be stored.
     - id: returnAfterFirstValid
       type: System.Boolean
       description: >-
         If true, the method returns after finding the first valid intersection;
-            otherwise, it finds all intersections.
+
+        otherwise, it finds all intersections.
     return:
       type: System.Int32
       description: The number of intersection points found.
@@ -5424,7 +5462,8 @@ items:
       type: ShapeEngine.Geometry.IShape
       description: >-
         The shape to test for overlap with this shape.
-            The shape can be any supported type such as circle, segment, ray, line, triangle, rectangle, quad, polygon, or polyline.
+
+        The shape can be any supported type such as circle, segment, ray, line, triangle, rectangle, quad, polygon, or polyline.
     return:
       type: System.Boolean
       description: <code>true</code> if this shape overlaps with the specified shape; otherwise, <code>false</code>.
